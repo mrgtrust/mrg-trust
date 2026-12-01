@@ -10,7 +10,6 @@ export const focus = [
   ["women-empowerment","Women Empowerment","Supporting access to skills training, income opportunities and community participation for women.","women"],
   ["skill-development","Skill Development","Building practical skills that can help people access work and earn a living.","skills"],
   ["entrepreneurship","Entrepreneurship Development","Building practical knowledge for starting and running a small business.","enterprise"],
-  ["education","Education & School Development","Supporting access to education and better learning environments.","education"],
   ["livelihood","Livelihood Support","Helping people build a steadier income through local opportunities.","livelihood"],
   ["community-development","Community Development","Supporting local participation in decisions that affect community life.","community"],
 ] as const;
@@ -18,7 +17,7 @@ type PageInfo = { title: string; summary: string; image?: string };
 export const pages: Record<string, PageInfo> = {
   "/": { title:"Creating Opportunities. Empowering Lives.", summary:intro },
   "/about": {title:"MRS Trust",summary:"Founded in "+trustFounded+" in "+trustOrigin+", MRG Trust works towards stronger communities through education, healthcare and social welfare.",image:"about-community"},
-  "/our-work": {title:"Our Work",summary:"Learn about the trust’s priorities in education, practical training, livelihoods and community participation."},
+  "/our-work": {title:"Our Work",summary:"Learn about the trust’s priorities in practical training, women’s empowerment, enterprise, livelihoods and community participation."},
   "/projects": {title:"Our Projects",summary:"Browse government skills and enterprise schemes and check for approved MRG Trust projects."},
   "/projects/upcoming": {title:"Upcoming Projects",summary:"Check for planned MRG Trust projects as details are approved for publication."},
   "/contact": {title:"Contact Us",summary:"Contact us by phone, email or WhatsApp for information about our work, project updates or partnerships."},
@@ -40,7 +39,6 @@ export const defaultBody:Record<string,string>={
  "/our-work/women-empowerment":"Access to training can give women more options for earning an income. This focus area also considers barriers to participation, such as training schedules, travel and access to local opportunities.",
  "/our-work/skill-development":"Practical training helps learners apply what they learn to real tasks. The focus is on skills employers need and skills people can use to work independently.",
  "/our-work/entrepreneurship":"Testing demand, setting prices and tracking costs are useful skills for people turning an idea or a trade into a source of income.",
- "/our-work/education":"This focus area looks at barriers to learning, from access to school to the availability of suitable spaces and learning materials.",
  "/our-work/livelihood":"Local demand and access to markets influence how people earn a living. This focus area looks at options for steady income through employment, self-employment and small enterprise.",
  "/our-work/community-development":"Community development starts with listening to residents. Residents and local organisations can then decide together which shared needs to address first.",
 };

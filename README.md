@@ -71,3 +71,7 @@ Prompt used:
 The description draws on the [Uttar Pradesh Skill Development Mission](https://upsdm.gov.in/Home/Index). Its representative image was generated with the built-in ImageGen tool and saved as `public/images/scheme-upsdm.webp`.
 
 > Landscape 3:2 photorealistic editorial illustration for an Uttar Pradesh Skill Development Mission scheme card. A fictional vocational training workshop in Uttar Pradesh, India, with two young adult trainees and an instructor practicing quality checks on a small automotive component using a measuring caliper at a workbench. Center the people and component so they remain visible in a wide card crop. Natural daylight, authentic modest workshop, safe stationary equipment, believable candid documentary photography. No text, signage, logos, watermarks, or claim of actual scheme participation.
+
+### Rajasthan skills programmes and NABARD
+
+The Rajasthan programme descriptions use the [Rajasthan Economic Review 2024–25](https://finance.rajasthan.gov.in/docs/budget/statebudget/2025-2026/EconomicReviewE.pdf#page=252). NABARD’s rural training and livelihoods description uses its [programme overview](https://www.nabard.org/auth/writereaddata/tender/pub_0403251122181398.pdf#page=8).
