@@ -12,7 +12,7 @@ export function ProjectReferences(){
   </div>
   <p><a href="#upcoming-programmes">Jump to the programme watchlist</a></p>
   <div className="cards">{referenceProjects.map(project=><article key={project.title} id={project===watchlistStart?"upcoming-programmes":undefined} className="card">
-   <Photo src={project.photo?publicImage(project.photo.file):media(project.image)} alt={project.photo?.alt} illustration/>
+   <Photo src={project.photo?publicImage(project.photo.file):media(project.image)} alt={project.photo?.alt ?? project.imageAlt} illustration/>
    <div className="card-copy">
     {project.watchlist&&<p className="eyebrow">On the watchlist</p>}
     <h3>{project.title}</h3>
