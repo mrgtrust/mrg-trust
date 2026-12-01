@@ -3,7 +3,8 @@ export const tagline = "Compassion in Action";
 export const trustFounded = 2020;
 export const trustOrigin = "Shri Ganganagar, Rajasthan";
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? "https://"+vercelHost : "http://localhost:3000");
 export const intro = "Based in Rajasthan, MRG Trust works to expand access to education, practical skills and livelihood opportunities.";
 export const focus = [
   ["women-empowerment","Women Empowerment","Supporting access to skills training, income opportunities and community participation for women.","women"],
