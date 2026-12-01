@@ -1,5 +1,5 @@
 import {referenceProjects} from "@/lib/project-references";
-import {media} from "@/lib/site";
+import {media,publicImage} from "@/lib/site";
 import {Photo} from "./photo";
 
 const photoCredits=referenceProjects.flatMap(project=>project.photo?[project.photo]:[]);
@@ -12,7 +12,7 @@ export function ProjectReferences(){
   </div>
   <p><a href="#upcoming-programmes">Jump to the programme watchlist</a></p>
   <div className="cards">{referenceProjects.map(project=><article key={project.title} id={project===watchlistStart?"upcoming-programmes":undefined} className="card">
-   <Photo src={project.photo?"/images/"+project.photo.file:media(project.image)} alt={project.photo?.alt} illustration/>
+   <Photo src={project.photo?publicImage(project.photo.file):media(project.image)} alt={project.photo?.alt} illustration/>
    <div className="card-copy">
     {project.watchlist&&<p className="eyebrow">On the watchlist</p>}
     <h3>{project.title}</h3>

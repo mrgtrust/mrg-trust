@@ -32,7 +32,9 @@ export const nav = [
   ...[["/about","About Us"],["/our-work","Our Work"],["/projects","Projects"]].map(([href,title])=>({href,title,links:Object.keys(pages).filter(path=>path.startsWith(href+"/") || (["/about","/projects"].includes(href) && path===href)).map(path=>({href:path,title:path==="/projects"?"All Projects":pages[path].title}))})),
   {href:"/contact",title:"Contact Us",links:[]}
 ];
-export const media = (key: string) => "/images/"+key+".webp";
+export const publicImage = (file: string) => (process.env.NEXT_PUBLIC_SITE_BASE_PATH ?? "")+"/images/"+file;
+export const media = (key: string) => publicImage(key+".webp");
+export const pageUrl = (path: string) => new URL(path.replace(/^\//,""),siteUrl.replace(/\/$/,"")+"/").href;
 export const defaultBody:Record<string,string>={
  "/about":"Rai Singh Verma heads MRG Trust. The trust has its registered office in Shri Ganganagar and its corporate office in Jaipur.\n\nOur priorities are access to education and practical skills, community health and social welfare. Practical training can help people prepare for employment or start a small business.\n\nCompassion, dignity, transparency and community participation guide this work. We aim to listen to local priorities, involve residents in decisions and share project information once it is approved.",
  "/our-work/women-empowerment":"Access to training can give women more options for earning an income. This focus area also considers barriers to participation, such as training schedules, travel and access to local opportunities.",

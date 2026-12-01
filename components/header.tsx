@@ -4,11 +4,11 @@ import Image from "next/image";
 import {usePathname} from "next/navigation";
 import {useState} from "react";
 import {ChevronDown, Mail, Menu, Phone, X} from "lucide-react";
-import {nav,tagline} from "@/lib/site";
+import {nav,publicImage,tagline} from "@/lib/site";
 
 
 export function Brand(){
- return <Link href="/" className="brand" aria-label="MRG Trust home"><Image src="/images/mrg-logo.png" width={2172} height={724} sizes="(max-width: 450px) 138px, 165px" alt="MRG — A Name of Trust"/></Link>;
+ return <Link href="/" className="brand" aria-label="MRG Trust home"><Image src={publicImage("mrg-logo.png")} width={2172} height={724} sizes="(max-width: 450px) 138px, 165px" alt="MRG — A Name of Trust"/></Link>;
 }
 export function Header({email,phone}:{email:string;phone:string}){
  const path=usePathname();

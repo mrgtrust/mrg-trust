@@ -1,0 +1,59 @@
+name: Publish MRG TRUST website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Export public site
+        env:
+          NEXT_PUBLIC_SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          stage="$RUNNER_TEMP/mrg-trust-pages"
+          mkdir "$stage"
+          git archive HEAD | tar -x -C "$stage" --exclude=app/admin --exclude=app/api --exclude=proxy.ts --exclude=components/admin-form.tsx
+          cd "$stage"
+          cat > next.config.ts <<'CONFIG'
+          import type { NextConfig } from "next";
+          const config: NextConfig = {
+            output: "export",
+            trailingSlash: true,
+            basePath: process.env.NEXT_PUBLIC_SITE_BASE_PATH,
+            images: { unoptimized: true },
+          };
+          export default config;
+          CONFIG
+          sed -i 's/"force-dynamic"/"force-static"/' app/sitemap.ts
+          sed -i '1i export const dynamic = "force-static";' app/robots.ts
+          npm ci
+          npm run build
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/mrg-trust-pages/out
+      - uses: actions/deploy-pages@v4
+        id: deploy
